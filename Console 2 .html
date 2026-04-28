@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Console du dedans – Curseurs du jour</title>
+
+  <style>
+    body {
+      font-family: "Garamond", serif;
+      background: #f7f4ef;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 30px;
+      font-style: italic;
+      font-size: 18px;
+    }
+
+    form {
+      max-width: 100%;
+      margin: 0 auto;
+      background: #fffdf8;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.08);
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fdfaf4;
+    }
+
+    /* --- Curseurs verticaux --- */
+
+    .vertical-container {
+      display: flex;
+      gap: 35px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 20px;
+    }
+
+    .slider-block {
+      width: 120px;
+      text-align: center;
+    }
+
+    /* >>> MODIFICATION IMPORTANTE : valeur plus grande et bleue <<< */
+    .value-label {
+      font-size: 32px;
+      font-weight: bold;
+      color: #3b6edc; /* bleu doux */
+      margin-bottom: 6px;
+      height: 36px;
+      line-height: 36px;
+    }
+
+    .slider-title {
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 14px;
+      height: 40px;
+    }
+
+    .positive-label,
+    .negative-label {
+      font-size: 12px;
+      color: #333;
+      height: 32px;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .positive-label {
+      align-items: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .negative-label {
+      align-items: flex-start;
+      margin-top: 6px;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .graduation-vertical {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 240px;
+      font-size: 11px;
+      visibility: hidden; /* graduations invisibles */
+    }
+
+    input[type="range"].vertical {
+      writing-mode: bt-lr;
+      -webkit-appearance: slider-vertical;
+      width: 30px;
+      height: 240px;
+      margin: 0;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 8px 20px;
+      font-size: 15px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      background: #e09b4c;
+      color: #fff;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #c98234;
+    }
+
+    .error {
+      color: #b00020;
+      font-size: 13px;
+      margin-top: 5px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Console du dedans</h1>
+  <div class="subtitle">
+    Les curseurs du <span id="dateAffichee"></span>
+  </div>
+
+  <form id="consoleForm">
+
+    <!-- Prénom -->
+    <div class="row">
+      <div class="field">
+        <label for="prenom">Prénom *</label>
+        <input type="text" id="prenom" required>
+      </div>
+    </div>
+
+    <!-- Curseurs verticaux -->
+    <div class="vertical-container">
+
+      <!-- 1 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-imageMoi">5</div>
+        <div class="slider-title">Mon image de moi</div>
+
+        <div class="positive-label">Solide et ancrée</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="imageMoi" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Floue et vacillante</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-relationAutres">5</div>
+        <div class="slider-title">Ma relation aux autres</div>
+
+        <div class="positive-label">Sereine et en confiance</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="relationAutres" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Inquiète et défensive</div>
+      </div>
+
+      <!-- 3 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-meteoInterieure">5</div>
+        <div class="slider-title">Ma météo intérieure</div>
+
+        <div class="positive-label">Claire et apaisée</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="meteoInterieure" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Chargée et tourmentée</div>
+      </div>
+
+      <!-- 4 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-jugeInterieur">5</div>
+        <div class="slider-title">Mon juge intérieur</div>
+
+        <div class="positive-label">Juste et bienveillant</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="jugeInterieur" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Dur ou accusateur</div>
+      </div>
+
+      <!-- 5 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-reactivite">5</div>
+        <div class="slider-title">Ma réactivité</div>
+
+        <div class="positive-label">Posée et réfléchie</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="reactivite" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Impulsive</div>
+      </div>
+
+      <!-- 6 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-liberteInterieure">5</div>
+        <div class="slider-title">Ma liberté intérieure</div>
+
+        <div class="positive-label">Ouverte et autonome</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="liberteInterieure" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Contrainte et dépendante</div>
+      </div>
+
+      <!-- 7 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-corpsVecu">5</div>
+        <div class="slider-title">Mon corps vécu</div>
+
+        <div class="positive-label">Souple et habité</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="corpsVecu" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Tendu ou absent</div>
+      </div>
+
+      <!-- 8 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-energieVitale">5</div>
+        <div class="slider-title">Mon énergie vitale</div>
+
+        <div class="positive-label">En mouvement</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="energieVitale" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Éteinte ou ralentie</div>
+      </div>
+
+      <!-- 9 -->
+      <div class="slider-block">
+        <div class="value-label" id="val-horizon">5</div>
+        <div class="slider-title">Mon horizon</div>
+
+        <div class="positive-label">Dégagé et en perspectives</div>
+
+        <div class="slider-wrapper">
+          <div class="graduation-vertical"></div>
+          <input type="range" id="horizon" min="0" max="10" value="5" class="vertical">
+        </div>
+
+        <div class="negative-label">Bouché ou en impasse</div>
+      </div>
+
+    </div>
+
+    <div class="error" id="errorMsg"></div>
+
+    <div class="actions">
+      <button type="submit">Transmettre</button>
+    </div>
+
+  </form>
+
+  <script>
+    // Afficher la date du jour dans le sous-titre
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    const todayText = new Date().toLocaleDateString('fr-FR', options);
+    document.getElementById("dateAffichee").textContent = todayText;
+
+    // Mise à jour des valeurs affichées au-dessus des titres
+    const sliders = [
+      "imageMoi",
+      "relationAutres",
+      "meteoInterieure",
+      "jugeInterieur",
+      "reactivite",
+      "liberteInterieure",
+      "corpsVecu",
+      "energieVitale",
+      "horizon"
+    ];
+
+    sliders.forEach(id => {
+      const slider = document.getElementById(id);
+      const label = document.getElementById("val-" + id);
+
+      const update = () => {
+        label.textContent = slider.value;
+      };
+
+      slider.addEventListener("input", update);
+      update();
+    });
+
+    // Envoi par mail
+    const DESTINATION_EMAIL = "manuel.brillault@outlook.fr";
+
+    document.getElementById("consoleForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const errorMsg = document.getElementById("errorMsg");
+      errorMsg.textContent = "";
+
+      const prenom = document.getElementById("prenom").value.trim();
+
+      if (!prenom) {
+        errorMsg.textContent = "Le champ Prénom est obligatoire.";
+        return;
+      }
+
+      const fields = [
+        ["Mon image de moi", "imageMoi"],
+        ["Ma relation aux autres", "relationAutres"],
+        ["Ma météo intérieure", "meteoInterieure"],
+        ["Mon juge intérieur", "jugeInterieur"],
+        ["Ma réactivité", "reactivite"],
+        ["Ma liberté intérieure", "liberteInterieure"],
+        ["Mon corps vécu", "corpsVecu"],
+        ["Mon énergie vitale", "energieVitale"],
+        ["Mon horizon", "horizon"]
+      ];
+
+      let body = `Console du dedans – Curseurs du jour\n`;
+      body += `Prénom : ${prenom}\n`;
+      body += `Date : ${todayText}\n\n`;
+
+      fields.forEach(([label, id]) => {
+        const value = document.getElementById(id).value;
+        body += `${label} : ${value}/10\n`;
+      });
+
+      const subject = `Console du dedans – ${prenom} – ${todayText}`;
+      const mailtoLink =
+        "mailto:" + encodeURIComponent(DESTINATION_EMAIL) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = mailtoLink;
+    });
+  </script>
+
+</body>
+</html>
